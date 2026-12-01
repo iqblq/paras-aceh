@@ -3,29 +3,19 @@
 @section('title', 'Dashboard Utama - SIPANTAS Kanwil DJPb Provinsi Aceh')
 
 @section('content')
-<div class="space-y-6">
+<div class="space-y-4 sm:space-y-5">
 
-  <!-- HEADER BRANDING BANNER (KANWIL DJPB PROVINSI ACEH) -->
-  <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-    <div class="flex items-center gap-3">
-      <!-- Logo InTress Kanwil DJPb Provinsi Aceh -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-1 border border-slate-200/90 flex items-center justify-center shadow-xs shrink-0 overflow-hidden">
-          <img src="{{ asset('images/paras.png') }}" alt="Logo SIPANTAS" class="w-full h-full object-contain">
-        </div>
-        <div>
-          <div class="flex items-center gap-1.5 leading-none">
-            <span class="text-xs sm:text-sm font-black text-[#1e40af] tracking-tight">Kanwil DJPb Provinsi Aceh</span>
-          </div>
-          <div class="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mt-1">Indonesian Treasury · Portal SIPANTAS Regional</div>
-        </div>
-      </div>
+  <!-- COMPACT PAGE HEADER (SLEEK & TANPA DOUBLE BANNER) -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-0.5">
+    <div>
+      <h1 class="text-base sm:text-xl font-black text-slate-900 tracking-tight leading-tight">Executive Dashboard Perbendaharaan</h1>
+      <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+        Kanwil DJPb Provinsi Aceh · Konsolidasi {{ count($regionalMatrix['kppns'] ?? []) ?: 7 }} KPPN ({{ $regionalMatrix['ALL']['all']['satker_count'] ?? 789 }} Satker K/L &amp; BA BUN)
+      </p>
     </div>
 
-    <!-- Title Kanan -->
-    <div class="text-left sm:text-right border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-100">
-      <h1 class="text-sm sm:text-lg font-black text-slate-900 tracking-tight">Executive Dashboard Perbendaharaan</h1>
-      <p class="text-[10px] sm:text-[11px] text-slate-500 font-mono">Konsolidasi {{ count($regionalMatrix['kppns'] ?? []) ?: 7 }} KPPN Se-Aceh (Banda Aceh + 6 KPPN Daerah · {{ $regionalMatrix['ALL']['all']['satker_count'] ?? 789 }} Satker K/L &amp; BA BUN)</p>
+    <div class="hidden sm:flex items-center gap-2.5 bg-white border border-slate-200/80 rounded-xl px-3 py-1.5 shadow-2xs shrink-0">
+      <img src="{{ asset('images/paras.png') }}" alt="Logo SIPANTAS" class="h-8 w-auto object-contain">
     </div>
   </div>
 
@@ -46,22 +36,22 @@
     $heroBunInit = $regionalMatrix['ALL']['bun'] ?? $heroInit;
   @endphp
 
-  <!-- SECTION 1: HERO EXECUTIVE APBN BAR (MIDNIGHT TREASURY NAVY) -->
-  <div class="w-full bg-gradient-to-br from-[#0b132b] via-[#1c2541] to-[#0f172a] border border-slate-700/80 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-xl relative overflow-hidden transition-all duration-300">
+  <!-- SECTION 1: HERO EXECUTIVE APBN BAR (MIDNIGHT TREASURY NAVY - SLEEK) -->
+  <div class="w-full bg-gradient-to-br from-[#0b132b] via-[#1c2541] to-[#0f172a] border border-slate-700/80 text-white rounded-2xl p-4 sm:p-5 shadow-lg relative overflow-hidden transition-all duration-300">
 
     <!-- Top Controls: Scope (Semua APBN / K/L / BA BUN) + Filter 7 KPPN -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pb-3.5 mb-4 border-b border-slate-700/70">
-      <div class="flex flex-wrap items-center gap-1.5 bg-slate-900/70 border border-slate-700/80 rounded-xl p-1">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-700/70">
+      <div class="flex flex-wrap items-center gap-1 bg-slate-900/70 border border-slate-700/80 rounded-xl p-1">
         <button type="button" id="btnHeroScopeAll" onclick="setHeroScope('all')"
-                class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-blue-600 text-white shadow-xs transition-all">
+                class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 text-white shadow-xs transition-all">
           Semua APBN (K/L + TKD) · {{ $heroInit['satker_count'] }} Satker
         </button>
         <button type="button" id="btnHeroScopeKl" onclick="setHeroScope('kl')"
-                class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
+                class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
           Belanja K/L ({{ $heroKlInit['satker_count'] }})
         </button>
         <button type="button" id="btnHeroScopeBun" onclick="setHeroScope('bun')"
-                class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
+                class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
           BA BUN / TKD ({{ $heroBunInit['satker_count'] }})
         </button>
       </div>
@@ -69,7 +59,7 @@
       <div class="flex items-center gap-2">
         <span class="text-[11px] text-slate-400 font-semibold hidden sm:inline">Wilayah KPPN:</span>
         <select id="heroKppnSelect" onchange="setHeroRegion(this.value)"
-                class="bg-slate-900/90 border border-slate-600/80 text-white text-xs font-bold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
+                class="bg-slate-900/90 border border-slate-600/80 text-white text-[11px] sm:text-xs font-bold rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
           <option value="ALL">Semua 7 KPPN Se-Aceh (Konsolidasi)</option>
           @foreach(($regionalMatrix['kppns'] ?? []) as $kKey => $kItem)
             <option value="{{ $kKey }}">{{ $kItem['nama'] }} ({{ $kItem['all']['satker_count'] }} Satker)</option>
@@ -79,41 +69,41 @@
     </div>
     
     <!-- Top Row: Total Pagu on Left, Realisasi & Sisa Pagu Cards on Right -->
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-3">
       
       <!-- Left: Total Pagu -->
       <div>
-        <div class="flex items-center gap-1.5 text-slate-300 text-xs sm:text-sm font-medium mb-1">
-          <span id="heroScopeTitle" class="tracking-wide uppercase text-[11px] font-bold text-slate-300">KONSOLIDASI APBN ACEH (K/L + BA BUN · 7 KPPN) · Total Pagu DIPA</span>
+        <div class="flex items-center gap-1.5 text-slate-300 text-xs font-medium mb-0.5">
+          <span id="heroScopeTitle" class="tracking-wide uppercase text-[10px] sm:text-[11px] font-bold text-slate-300">KONSOLIDASI APBN ACEH (K/L + BA BUN · 7 KPPN) · Total Pagu DIPA</span>
           <span class="inline-flex items-center justify-center w-4 h-4 rounded-full border border-slate-500 text-[10px] font-serif cursor-help text-slate-400" title="Total Pagu DIPA gabungan Satker K/L dan Satker Penyalur TKD (BA BUN) seluruh 7 KPPN se-Aceh">ⓘ</span>
         </div>
-        <div id="heroTotalPagu" class="text-xl sm:text-3xl lg:text-4xl font-black text-white font-mono tracking-tight break-all sm:break-normal">
+        <div id="heroTotalPagu" class="text-xl sm:text-2xl lg:text-[28px] font-black text-white font-mono tracking-tight break-all sm:break-normal leading-tight">
           {{ $heroInit['pagu_formatted'] }}
         </div>
-        <div id="heroSubSummary" class="text-[11px] text-slate-400 font-mono mt-1">
+        <div id="heroSubSummary" class="text-[11px] text-slate-400 font-mono mt-0.5">
           Belanja K/L: {{ $heroKlInit['pagu_formatted'] }} + BA BUN/TKD: {{ $heroBunInit['pagu_formatted'] }}
         </div>
       </div>
 
       <!-- Right: 2 Distinct Metric Badges -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 w-full lg:w-auto">
         
         <!-- Card Realisasi Belanja (Treasury Blue Card) -->
-        <div class="bg-slate-900/90 text-white rounded-xl sm:rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 border border-blue-500/30 shadow-md flex-1 sm:flex-initial min-w-0 sm:min-w-[215px] xl:min-w-[230px] transition-all">
-          <div class="text-left sm:text-right text-[10px] sm:text-xs text-blue-300 font-semibold mb-0.5">
+        <div class="bg-slate-900/90 text-white rounded-xl px-3.5 py-2 sm:px-4 sm:py-2.5 border border-blue-500/30 shadow-md flex-1 sm:flex-initial min-w-0 sm:min-w-[195px] transition-all">
+          <div class="text-left sm:text-right text-[10px] sm:text-[11px] text-blue-300 font-semibold mb-0.5">
             Realisasi Belanja
           </div>
-          <div id="heroRealVal" class="text-left sm:text-right text-base sm:text-lg lg:text-xl font-black text-white font-mono tracking-tight whitespace-nowrap">
+          <div id="heroRealVal" class="text-left sm:text-right text-sm sm:text-base lg:text-lg font-black text-white font-mono tracking-tight whitespace-nowrap">
             {{ $heroInit['realisasi_formatted'] }}
           </div>
         </div>
 
         <!-- Card Sisa Pagu (Treasury Gold/Amber Card) -->
-        <div class="bg-slate-900/90 text-white rounded-xl sm:rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 border border-amber-500/40 shadow-md flex-1 sm:flex-initial min-w-0 sm:min-w-[215px] xl:min-w-[230px] transition-all">
-          <div class="text-left sm:text-right text-[10px] sm:text-xs text-amber-400 font-semibold mb-0.5">
+        <div class="bg-slate-900/90 text-white rounded-xl px-3.5 py-2 sm:px-4 sm:py-2.5 border border-amber-500/40 shadow-md flex-1 sm:flex-initial min-w-0 sm:min-w-[195px] transition-all">
+          <div class="text-left sm:text-right text-[10px] sm:text-[11px] text-amber-400 font-semibold mb-0.5">
             Sisa Pagu
           </div>
-          <div id="heroSisaVal" class="text-left sm:text-right text-base sm:text-lg lg:text-xl font-black text-amber-300 font-mono tracking-tight whitespace-nowrap">
+          <div id="heroSisaVal" class="text-left sm:text-right text-sm sm:text-base lg:text-lg font-black text-amber-300 font-mono tracking-tight whitespace-nowrap">
             {{ $heroInit['sisa_formatted'] }}
           </div>
         </div>
@@ -123,46 +113,46 @@
     </div>
 
     <!-- Middle Row: Percentage Headers -->
-    <div class="flex items-center justify-between text-xs sm:text-sm font-medium mb-1.5 px-0.5">
+    <div class="flex items-center justify-between text-xs font-medium mb-1 px-0.5">
       <div class="flex items-center gap-1.5">
-        <span class="text-slate-300">Total Realisasi</span>
-        <span id="heroRealPctText" class="text-sm sm:text-lg font-black text-blue-400 font-mono ml-1">{{ $heroInit['persen_realisasi_formatted'] }}</span>
+        <span class="text-slate-300 text-[11px]">Total Realisasi</span>
+        <span id="heroRealPctText" class="text-xs sm:text-sm font-black text-blue-400 font-mono">{{ $heroInit['persen_realisasi_formatted'] }}</span>
       </div>
       <div class="flex items-center gap-1.5">
-        <span class="text-slate-300">Sisa Pagu</span>
-        <span id="heroSisaPctText" class="text-sm sm:text-lg font-black text-amber-400 font-mono ml-1">{{ $heroInit['persen_sisa_formatted'] }}</span>
+        <span class="text-slate-300 text-[11px]">Sisa Pagu</span>
+        <span id="heroSisaPctText" class="text-xs sm:text-sm font-black text-amber-400 font-mono">{{ $heroInit['persen_sisa_formatted'] }}</span>
       </div>
     </div>
 
     <!-- Two-Tone Split Progress Bar -->
-    <div class="w-full bg-slate-900/80 border border-slate-700/60 rounded-xl h-6 sm:h-7 p-0.5 flex overflow-hidden shadow-inner mb-3 sm:mb-4">
+    <div class="w-full bg-slate-900/80 border border-slate-700/60 rounded-lg h-5 p-0.5 flex overflow-hidden shadow-inner mb-2.5">
       <!-- Realisasi Segment (Treasury Deep Blue) -->
       <div id="heroBarReal" 
-           class="bg-blue-600 rounded-l-lg h-full flex items-center justify-end pr-2.5 sm:pr-3 text-white text-xs sm:text-sm font-black transition-all duration-700" 
+           class="bg-blue-600 rounded-l-md h-full flex items-center justify-end pr-2.5 text-white text-[11px] font-black transition-all duration-700" 
            style="width: {{ $heroInit['persen_realisasi'] }}%;">
         <span id="heroBarRealLabel">{{ $heroInit['persen_realisasi_formatted'] }}</span>
       </div>
       <!-- Sisa Segment (Treasury Warm Gold) -->
       <div id="heroBarSisa" 
-           class="bg-amber-500/80 rounded-r-lg h-full transition-all duration-700" 
+           class="bg-amber-500/80 rounded-r-md h-full transition-all duration-700" 
            style="width: {{ $heroInit['persen_sisa'] }}%;">
       </div>
     </div>
 
     <!-- Bottom Row: Realisasi Cutoff info on Left, Timestamp on Right -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2.5 border-t border-slate-700/70 text-[11px] sm:text-xs text-slate-300">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-700/70 text-[11px] text-slate-300">
       
       <!-- Left: Pagu Blokir Info -->
       <div class="flex items-center gap-2">
-        <div class="w-5 h-5 rounded-md bg-rose-900/70 border border-rose-500/30 flex items-center justify-center shrink-0">
-          <svg class="w-3 h-3 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="w-4 h-4 rounded bg-rose-900/70 border border-rose-500/30 flex items-center justify-center shrink-0">
+          <svg class="w-2.5 h-2.5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
           </svg>
         </div>
         <div class="flex items-baseline gap-1.5 flex-wrap">
           <span class="text-slate-300">Pagu Blokir</span>
           <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-slate-500 text-[9px] font-serif cursor-help text-slate-400" title="Total Pagu DIPA berstatus blokir">ⓘ</span>
-          <span id="heroCutoffVal" class="font-black text-rose-300 font-mono text-xs sm:text-sm">
+          <span id="heroCutoffVal" class="font-black text-rose-300 font-mono text-xs">
             {{ $heroInit['blokir_formatted'] }}
           </span>
           <span id="heroBlokirPct" class="text-[10px] font-mono text-rose-400/90">({{ number_format($heroInit['persen_blokir'], 2, ',', '.') }}%)</span>
@@ -170,7 +160,7 @@
       </div>
 
       <!-- Right: Timestamp -->
-      <div id="heroTimestamp" class="text-[10px] sm:text-[11px] text-slate-400 font-mono text-left sm:text-right">
+      <div id="heroTimestamp" class="text-[10px] text-slate-400 font-mono text-left sm:text-right">
         Data per {{ $kpi['cutoff_time'] }}
       </div>
 
@@ -179,14 +169,14 @@
   </div>
 
   <!-- SECTION 2: RADAR KINERJA SEMUA KPPN SE-PROVINSI ACEH -->
-  <div class="space-y-3">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-0.5">
+  <div class="space-y-2.5">
+    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2 px-0.5">
       <div class="flex items-center gap-2 text-xs sm:text-sm font-black text-slate-800 tracking-tight uppercase">
         <span class="text-base">📍</span>
-        <span>RADAR KINERJA {{ count($kppnRanking['details'] ?? []) ?: 7 }} KPPN LINGKUP KANWIL DJPB PROVINSI ACEH</span>
+        <span>RADAR KINERJA {{ count($kppnRanking['details'] ?? []) ?: 7 }} KPPN LINGKUP KANWIL DJPB ACEH</span>
       </div>
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-        <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px]">
           <button id="btnKppnScopeAll" onclick="switchKppnScope('all')" class="px-2.5 py-1 rounded-md font-bold bg-blue-600 text-white shadow-2xs transition-all">
             Gabungan (K/L + TKD)
           </button>
@@ -197,7 +187,7 @@
             TKD / BA BUN
           </button>
         </div>
-        <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
+        <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px]">
           <button id="btnKppnNominal" onclick="switchKppnView('nominal')" class="px-2.5 py-1 rounded-md font-bold bg-white text-blue-700 shadow-2xs transition-all">
             Batang Nominal (T)
           </button>
@@ -205,11 +195,11 @@
             Persentase &amp; Nominal
           </button>
         </div>
-        <span id="labelKppnSub" class="text-[11px] text-slate-400 font-mono hidden md:inline">Realisasi / Pagu APBN (K/L + TKD)</span>
+        <span id="labelKppnSub" class="text-[11px] text-slate-400 font-mono hidden 2xl:inline">Realisasi / Pagu APBN (K/L + TKD)</span>
       </div>
     </div>
 
-    <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-5 shadow-xs space-y-5">
+    <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:p-4 shadow-xs space-y-4">
       
       <!-- Full Width Horizontal Ranking Chart -->
       <div class="w-full">
@@ -217,7 +207,7 @@
           <span>💡 Klik salah satu batang KPPN (mis. <strong class="text-slate-600">KPPN Kutacane</strong>) untuk membuka rincian data per KPPN</span>
           <span class="font-mono hidden sm:inline">Urutan: % Serapan Tertinggi</span>
         </div>
-        <div class="relative h-72 sm:h-80 w-full">
+        <div class="relative h-64 sm:h-72 w-full">
           <canvas id="chartRadarKppn"></canvas>
         </div>
       </div>

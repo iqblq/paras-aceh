@@ -11,7 +11,7 @@
       <!-- Logo InTress Kanwil DJPb Provinsi Aceh -->
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-1 border border-slate-200/90 flex items-center justify-center shadow-xs shrink-0 overflow-hidden">
-          <img src="{{ asset('images/paras.png') }}" alt="Logo SIPANTAS" class="w-full h-full object-contain">
+          <img src="{{ asset('images/paras_icon.png') }}" alt="Logo SIPANTAS" class="w-full h-full object-contain">
         </div>
         <div>
           <div class="flex items-center gap-1.5 leading-none">

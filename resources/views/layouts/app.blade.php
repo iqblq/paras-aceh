@@ -6,8 +6,8 @@
   <title>@yield('title', 'SIPANTAS - Portal Pemantauan Anggaran Kanwil DJPb Provinsi Aceh')</title>
   
   <!-- Favicon SIPANTAS -->
-  <link rel="icon" type="image/png" href="{{ asset('images/paras.png') }}?v=2">
-  <link rel="apple-touch-icon" href="{{ asset('images/paras.png') }}?v=2">
+  <link rel="icon" type="image/png" href="{{ asset('images/paras_icon.png') }}?v=4">
+  <link rel="apple-touch-icon" href="{{ asset('images/paras_icon.png') }}?v=4">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -121,34 +121,29 @@
   <!-- 2. MAIN CONTAINER AREA -->
   <div class="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto overflow-x-hidden">
     
-    <!-- 2. EXECUTIVE TOP NAVIGATION BAR (PERSIS MYINTRESS MODERN + COMMAND PALETTE + MOBILE DRAWER) -->
-    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-30 px-3.5 sm:px-6 py-2.5 transition-all shadow-xs">
+    <!-- 2. EXECUTIVE TOP NAVIGATION BAR -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-30 px-3.5 sm:px-5 py-2 transition-all shadow-2xs">
       <div class="flex items-center justify-between gap-2.5 sm:gap-4 max-w-[1600px] mx-auto">
         
         <!-- Left: Branding & Status (Desktop & Mobile) -->
-        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <!-- Mobile Hamburger Toggle -->
           <button id="sidebarToggle" class="lg:hidden p-1.5 -ml-1 text-slate-700 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors" title="Buka Menu">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
           </button>
 
           <div class="flex items-center gap-2">
-            <a href="{{ route('dashboard') }}" class="w-8 h-8 rounded-lg bg-white p-0.5 border border-slate-200/90 flex items-center justify-center shadow-xs shrink-0 overflow-hidden hover:ring-2 hover:ring-blue-500/20 transition-all">
-              <img src="{{ asset('images/paras.png') }}" alt="Logo SIPANTAS" class="w-full h-full object-contain">
+            <a href="{{ route('dashboard') }}" class="lg:hidden w-8 h-8 rounded-lg bg-white p-0.5 border border-slate-200/90 flex items-center justify-center shadow-2xs shrink-0 overflow-hidden hover:ring-2 hover:ring-blue-500/20 transition-all">
+              <img src="{{ asset('images/paras_icon.png') }}" alt="Logo SIPANTAS" class="w-full h-full object-contain">
             </a>
-            <div class="hidden sm:block">
-              <div class="flex items-center gap-1.5 leading-none">
-                <span class="text-xs font-black text-blue-900 tracking-tight">Kanwil DJPb Provinsi Aceh</span>
-              </div>
-              <div class="flex items-center gap-1.5 mt-0.5">
-                <span class="relative flex h-2 w-2">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span class="text-[10px] font-semibold text-emerald-700 tracking-wide">Live High-Fidelity Data · Portal SIPANTAS</span>
-              </div>
+            <div class="hidden sm:flex items-center gap-2">
+              <span class="relative flex h-2 w-2 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span class="text-[11px] font-bold text-slate-700 tracking-tight">Live Data · <span class="text-emerald-700">SINTESA</span></span>
             </div>
             <div class="sm:hidden flex flex-col leading-none">
               <span class="text-xs font-black text-slate-900">SIPANTAS</span>
@@ -227,7 +222,7 @@
     </header>
 
     <!-- Main Content Blade Section -->
-    <main class="flex-1 p-3.5 sm:p-6 lg:p-7 max-w-[1600px] w-full mx-auto space-y-4 sm:space-y-6">
+    <main class="flex-1 p-3 sm:p-4 lg:p-5 max-w-[1600px] w-full mx-auto space-y-4">
       @yield('content')
     </main>
 
