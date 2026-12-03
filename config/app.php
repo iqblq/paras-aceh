@@ -15,6 +15,8 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    'version' => 'v1.0.0',
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
@@ -65,9 +67,10 @@ return [
     |
     */
 
-    'timezone' => env('APP_TIMEZONE', 'Asia/Jakarta'),
+    'timezone' => 'Asia/Jakarta',
 
     'sintesa_real_data' => env('SINTESA_REAL_DATA', true),
+    'sintesa_folder' => env('SINTESA_DATASET_FOLDER', is_dir('c:\\UIN\\DJPb Aceh\\dataset csv excel') ? 'c:\\UIN\\DJPb Aceh\\dataset csv excel' : storage_path('app/sintesa')),
 
     /*
     |--------------------------------------------------------------------------
@@ -103,7 +106,7 @@ return [
 
     'previous_keys' => [
         ...array_filter(
-            explode(',', env('APP_PREVIOUS_KEYS', ''))
+            explode(',', (string) env('APP_PREVIOUS_KEYS', ''))
         ),
     ],
 

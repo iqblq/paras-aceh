@@ -4,10 +4,14 @@
   "outputDirectory": "public",
   "functions": {
     "api/index.php": {
-      "runtime": "vercel-php@0.7.3"
+      "runtime": "vercel-php@0.8.0"
     }
   },
   "routes": [
+    {
+      "src": "/livewire-.*",
+      "dest": "/api/index.php"
+    },
     {
       "src": "/build/(.*)",
       "dest": "/build/$1"
@@ -15,6 +19,14 @@
     {
       "src": "/images/(.*)",
       "dest": "/images/$1"
+    },
+    {
+      "src": "/geojson/(.*)",
+      "dest": "/geojson/$1"
+    },
+    {
+      "src": "/favicon.svg",
+      "dest": "/favicon.svg"
     },
     {
       "src": "/favicon.ico",
@@ -25,7 +37,7 @@
       "dest": "/robots.txt"
     },
     {
-      "src": "/(.*\\.(?:css|js|png|jpg|jpeg|gif|svg|ico|ttf|woff|woff2|eot|otf|webp|avif|txt))",
+      "src": "/(.*\\.(?:css|js|png|jpg|jpeg|gif|svg|ico|ttf|woff|woff2|eot|otf|webp|avif|txt|geojson|json))",
       "dest": "/$1"
     },
     {
@@ -34,16 +46,17 @@
     }
   ],
   "env": {
-    "APP_NAME": "SIPANTAS",
+    "APP_NAME": "SI-PANTAS",
     "APP_ENV": "production",
-    "APP_KEY": "base64:Cmh0DDjAp9iRjVGLKVEwmh82wIOtYSc8KN9R7nKeScE=",
+    "APP_KEY": "base64:EhV7xIq0N3PTehK5eJqlVdJOwYOU5VeH/iewJEDejEQ=",
     "APP_DEBUG": "false",
-    "APP_URL": "https://sipantas.vercel.app",
+    "APP_URL": "https://sipantas-three.vercel.app",
     "DB_CONNECTION": "sqlite",
     "SINTESA_REAL_DATA": "true",
     "LOG_CHANNEL": "stderr",
     "CACHE_STORE": "array",
     "SESSION_DRIVER": "cookie",
+    "QUEUE_CONNECTION": "sync",
     "APP_CONFIG_CACHE": "/tmp/config.php",
     "APP_EVENTS_CACHE": "/tmp/events.php",
     "APP_PACKAGES_CACHE": "/tmp/packages.php",

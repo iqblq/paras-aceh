@@ -30,7 +30,7 @@ class SyncSintesaData extends Command
         $this->info("  🚀 PARAS SINTESA DATA SYNCHRONIZER (KANWIL DJPB ACEH) ");
         $this->info("==================================================================");
 
-        $folder = $this->argument('folder') ?? 'c:\UIN\DJPb Aceh\dataset csv excel';
+        $folder = $this->argument('folder') ?? config('app.sintesa_folder');
         $this->line("📂 Memindai folder: <comment>{$folder}</comment>\n");
 
         $startTime = microtime(true);

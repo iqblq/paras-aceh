@@ -12,9 +12,9 @@ class SintesaImportService
     /**
      * Jalankan sinkronisasi seluruh dataset dari folder default
      */
-    public function syncAllFromFolder(string $folderPath = null): array
+    public function syncAllFromFolder(?string $folderPath = null): array
     {
-        $folder = $folderPath ?? 'c:\UIN\DJPb Aceh\dataset csv excel';
+        $folder = $folderPath ?? config('app.sintesa_folder');
         $results = [];
 
         if (!is_dir($folder)) {

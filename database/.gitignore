@@ -1,2 +1,4 @@
-# Allow database.sqlite for Render deployment
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
 !database.sqlite

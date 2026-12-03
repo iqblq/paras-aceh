@@ -4,3 +4,6 @@
 .github
 tests
 phpunit.xml
+.env
+.env.*
+!.env.example
